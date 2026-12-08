@@ -1,0 +1,316 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:47:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="azure-deployment-slots" name="Azure App Service Deployment Slots">
+    <mxGraphModel dx="1820" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Background Canvas -->
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1800" height="960" as="geometry" />
+        </mxCell>
+
+        <!-- Title Banner -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:22px;color:#FFFFFF;&quot;&gt;Azure App Service — Deployment Slots Architecture&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#DCEEFF;&quot;&gt;Multi-Environment Promotion, Hot Swapping (URL Routing), A/B Traffic Splitting, Configuration Stickiness &amp;amp; App Service Plan Tiers&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#005A9E;strokeWidth=2;align=left;spacingLeft=24;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="20" width="1750" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LEFT COLUMN: USERS, TRAFFIC & CI/CD ==================== -->
+
+        <!-- End Users / Clients -->
+        <mxCell id="users-box" value="&lt;b style=&quot;font-size:14px;color:#0F172A;&quot;&gt;End Users &amp;amp; Clients&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Web Browsers / API Consumers&lt;br&gt;Accessing Production or Preview URLs&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="115" width="275" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Traffic Routing & A/B Testing -->
+        <mxCell id="traffic-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="240" width="275" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="traffic-hdr" value="&lt;b&gt;Traffic Routing &amp;amp; A/B Testing&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="35" y="250" width="255" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="traffic-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;&lt;b&gt;Default Routing Rules:&lt;/b&gt;&lt;br&gt;• Production Slot: &lt;b style=&quot;color:#047857;&quot;&gt;100%&lt;/b&gt; traffic&lt;br&gt;• Newly Created Slot: &lt;b style=&quot;color:#B45309;&quot;&gt;0%&lt;/b&gt; traffic&lt;br&gt;&lt;br&gt;&lt;b&gt;Testing in Production (A/B):&lt;/b&gt;&lt;br&gt;• Split traffic by % across slots&lt;br&gt;• Example: &lt;b&gt;50%&lt;/b&gt; → v22A | &lt;b&gt;50%&lt;/b&gt; → v22B&lt;br&gt;• Gather user feedback before Prod&lt;br&gt;• Enables &lt;b&gt;Canary&lt;/b&gt;, &lt;b&gt;Dark Launching&lt;/b&gt;,&lt;br&gt;&amp;nbsp;&amp;nbsp;and &lt;b&gt;Feature Flagging&lt;/b&gt;&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="38" y="288" width="248" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Developer / CI/CD & Cloud Shell -->
+        <mxCell id="cicd-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="525" width="275" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-hdr" value="&lt;b&gt;Azure DevOps (ADO), Cloud Shell &amp;amp; Portal&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6D28D9;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="35" y="535" width="255" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;&lt;b&gt;Deployment Sources:&lt;/b&gt;&lt;br&gt;• Azure DevOps (ADO) Repos &amp;amp; Pipelines&lt;br&gt;• Automated CI/CD Release Stages&lt;br&gt;• Azure Cloud Shell (Bash / PowerShell)&lt;br&gt;• Azure Portal (GUI Management)&lt;br&gt;&lt;br&gt;&lt;b&gt;Swap Modes:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Auto-Swap&lt;/b&gt; (non-prod ADO pipeline)&lt;br&gt;• &lt;b&gt;Swap with Preview&lt;/b&gt; + Custom Warm-up&lt;br&gt;• &lt;b&gt;Manual Swap&lt;/b&gt; (recommended for Prod)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="38" y="573" width="248" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Microservices Note -->
+        <mxCell id="micro-box" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#1E293B;&quot;&gt;&lt;b style=&quot;color:#0F766E;&quot;&gt;Multi-App / Microservices Context&lt;/b&gt;&lt;br&gt;Front-End, Middle-Tier &amp;amp; Back-End apps can each be hosted on the App Service Plan (&quot;multiple boxes on a tray&quot;) and promoted independently through slots.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.5;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="785" width="275" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CENTER: AZURE RESOURCE GROUP & APP SERVICE PLAN ==================== -->
+
+        <!-- Azure Resource Group Container -->
+        <mxCell id="rg-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="335" y="115" width="1065" height="815" as="geometry" />
+        </mxCell>
+        <mxCell id="rg-label" value="&lt;b&gt;Azure Resource Group (Regional Deployment)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="125" width="320" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- App Service Plan Container ("The Tray") -->
+        <mxCell id="asp-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="355" y="165" width="1025" height="745" as="geometry" />
+        </mxCell>
+        <mxCell id="asp-hdr" value="&lt;b&gt;Azure App Service Plan&lt;/b&gt;  |  Shared Regional Compute, Memory &amp;amp; Feature Set (&quot;The Tray&quot;)  —  Scale Up/Down (Tier) &amp;amp; Scale Out/In (Instances)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="370" y="177" width="995" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Web App Container -->
+        <mxCell id="webapp-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0284C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="370" y="222" width="995" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="webapp-hdr" value="&lt;b&gt;Azure App Service (Web App)&lt;/b&gt; — Deployment Slots Pipeline (5-Stage Progression &amp;amp; Hot Swapping)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#0369A1;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="230" width="700" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="swap-legend-pill" value="&lt;b&gt;Hot Swap = Swaps URLs / Virtual IP (Zero Reinstall)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0284C7;fontColor=#0369A1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="230" width="305" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- ===== 5 DEPLOYMENT SLOTS ===== -->
+
+        <!-- Slot 1: Development -->
+        <mxCell id="slot-dev" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="388" y="278" width="175" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-dev-hdr" value="&lt;b&gt;Development Slot&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="396" y="286" width="159" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-dev-ver" value="&lt;b style=&quot;font-size:16px;color:#334155;&quot;&gt;Code: v25&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;" vertex="1" parent="1">
+          <mxGeometry x="406" y="324" width="139" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-dev-meta" value="&lt;div style=&quot;font-size:10px;color:#334155;line-height:1.4;&quot;&gt;&lt;b&gt;URL:&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;app&amp;gt;-dev.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 0% (Default)&lt;br&gt;&lt;b&gt;Settings:&lt;/b&gt; Dev Env Vars&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="394" y="366" width="163" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Slot 2: Test -->
+        <mxCell id="slot-test" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="584" y="278" width="175" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-test-hdr" value="&lt;b&gt;Test Slot&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="592" y="286" width="159" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-test-ver" value="&lt;b style=&quot;font-size:16px;color:#0369A1;&quot;&gt;Code: v24&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#7DD3FC;" vertex="1" parent="1">
+          <mxGeometry x="602" y="324" width="139" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-test-meta" value="&lt;div style=&quot;font-size:10px;color:#334155;line-height:1.4;&quot;&gt;&lt;b&gt;URL:&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;app&amp;gt;-test.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 0% (Default)&lt;br&gt;&lt;b&gt;Settings:&lt;/b&gt; Test Conn Strings&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="590" y="366" width="163" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Slot 3: QA -->
+        <mxCell id="slot-qa" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="278" width="175" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-qa-hdr" value="&lt;b&gt;QA Slot&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7C3AED;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="788" y="286" width="159" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-qa-ver" value="&lt;b style=&quot;font-size:16px;color:#5B21B6;&quot;&gt;Code: v23&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#C4B5FD;" vertex="1" parent="1">
+          <mxGeometry x="798" y="324" width="139" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-qa-meta" value="&lt;div style=&quot;font-size:10px;color:#334155;line-height:1.4;&quot;&gt;&lt;b&gt;URL:&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;app&amp;gt;-qa.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 0% (Default)&lt;br&gt;&lt;b&gt;Settings:&lt;/b&gt; QA Validation&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="786" y="366" width="163" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Slot 4: Staging (with A/B Split) -->
+        <mxCell id="slot-stage" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="976" y="278" width="175" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-stage-hdr" value="&lt;b&gt;Staging Slot(s)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="984" y="286" width="159" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-stage-ver" value="&lt;b style=&quot;font-size:14px;color:#92400E;&quot;&gt;v22 (A/B: 22A | 22B)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#FCD34D;" vertex="1" parent="1">
+          <mxGeometry x="988" y="324" width="151" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-stage-meta" value="&lt;div style=&quot;font-size:10px;color:#334155;line-height:1.4;&quot;&gt;&lt;b&gt;URL:&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;app&amp;gt;-staging.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;A/B Split:&lt;/b&gt; 50% / 50% (optional)&lt;br&gt;&lt;b&gt;Warm-up:&lt;/b&gt; Pre-swap check&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="982" y="366" width="163" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Slot 5: Production -->
+        <mxCell id="slot-prod" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="278" width="175" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-prod-hdr" value="&lt;b&gt;Production Slot&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="286" width="159" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-prod-ver" value="&lt;b style=&quot;font-size:16px;color:#065F46;&quot;&gt;Code: v21&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#34D399;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="324" width="139" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="slot-prod-meta" value="&lt;div style=&quot;font-size:10px;color:#064E3B;line-height:1.4;&quot;&gt;&lt;b&gt;Default Domain:&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;app&amp;gt;.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 100% (Live)&lt;br&gt;&lt;b&gt;Swap:&lt;/b&gt; Manual Approval&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="366" width="163" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Hot Swap Callout Box 1 (Dev <-> Test) -->
+        <mxCell id="swap-callout-1" value="&lt;b style=&quot;color:#0369A1;&quot;&gt;Hot Swap Example (Dev ↔ Test):&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#334155;&quot;&gt;Swapping URLs makes &lt;b&gt;v25&lt;/b&gt; live in Test and moves &lt;b&gt;v24&lt;/b&gt; back to Dev. Instant rollback by swapping back!&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="388" y="648" width="465" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Hot Swap Callout Box 2 (Staging <-> Production) -->
+        <mxCell id="swap-callout-2" value="&lt;b style=&quot;color:#065F46;&quot;&gt;Production Swap (Staging ↔ Production):&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#334155;&quot;&gt;Validates in Staging, warms up, then swaps into Prod. Previous Prod (&lt;b&gt;v21&lt;/b&gt;) moves to Staging for instant rollback.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="882" y="648" width="465" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Environment-Specific Databases (Sticky Connection Strings) -->
+        <mxCell id="db-dev" value="&lt;b&gt;Dev DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;&quot;&gt;Sticky Conn String&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="423" y="536" width="105" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="db-test" value="&lt;b&gt;Test DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;&quot;&gt;Sticky Conn String&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E0F2FE;strokeColor=#0284C7;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="619" y="536" width="105" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="db-qa" value="&lt;b&gt;QA DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;&quot;&gt;Sticky Conn String&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="815" y="536" width="105" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="db-stage" value="&lt;b&gt;Staging DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;&quot;&gt;Sticky Conn String&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1011" y="536" width="105" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="db-prod" value="&lt;b&gt;Production DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;&quot;&gt;Sticky Conn String&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#D1FAE5;strokeColor=#059669;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="536" width="105" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- ===== APP SERVICE PLAN TIERS & SLOT LIMITS ===== -->
+        <mxCell id="tiers-container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="370" y="762" width="995" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tiers-hdr" value="&lt;b&gt;App Service Plan Tiers &amp;amp; Deployment Slot Limits&lt;/b&gt; (Scale Up to unlock more slots &amp;amp; compute resources)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#1E293B;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="378" y="768" width="700" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tier-free" value="&lt;b style=&quot;font-size:13px;color:#475569;&quot;&gt;Free / Basic&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#DC2626;&quot;&gt;0 Slots&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#64748B;&quot;&gt;No deployment slots available&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="388" y="798" width="300" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tier-std" value="&lt;b style=&quot;font-size:13px;color:#0369A1;&quot;&gt;Standard&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#0284C7;&quot;&gt;Up to 5 Slots&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#64748B;&quot;&gt;Ideal for Dev / Test / QA / Staging / Prod&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="718" y="798" width="300" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tier-prem" value="&lt;b style=&quot;font-size:13px;color:#065F46;&quot;&gt;Premium (e.g., P0v3) / Isolated&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#059669;&quot;&gt;Up to 20 Slots&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#64748B;&quot;&gt;High scale, A/B testing &amp;amp; enterprise workloads&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="798" width="300" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RIGHT COLUMN: SWAP BEHAVIOR & LAB SUMMARY ==================== -->
+
+        <!-- Configuration Behavior on Swap -->
+        <mxCell id="config-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="115" width="350" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="config-hdr" value="&lt;b&gt;Configuration Behavior During a Swap&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="125" width="330" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cfg-swaps" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#064E3B;&quot;&gt;&lt;b&gt;1. Settings That SWAP (Move with Code)&lt;/b&gt;&lt;br&gt;• General settings (framework, platform)&lt;br&gt;• App settings (unless marked slot-specific)&lt;br&gt;• Connection strings (unless slot-specific)&lt;br&gt;• Handler mappings &amp;amp; monitoring&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=1.5;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="167" width="320" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cfg-noswap" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#991B1B;&quot;&gt;&lt;b&gt;2. Settings That DO NOT SWAP (Stay on Slot)&lt;/b&gt;&lt;br&gt;• Publishing endpoints &amp;amp; custom domains&lt;br&gt;• Non-public SSL certificates &amp;amp; TLS bindings&lt;br&gt;• Scale settings &amp;amp; WebJobs schedulers&lt;br&gt;• IP restrictions &amp;amp; Always On&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#EF4444;strokeWidth=1.5;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="279" width="320" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cfg-sticky" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#92400E;&quot;&gt;&lt;b&gt;3. Configurable (Slot-Specific / Sticky)&lt;/b&gt;&lt;br&gt;• Mark specific App Settings or Connection&lt;br&gt;&amp;nbsp;&amp;nbsp;Strings as &lt;i&gt;Deployment Slot Settings&lt;/i&gt;&lt;br&gt;• Ensures code automatically binds to the&lt;br&gt;&amp;nbsp;&amp;nbsp;target environment&apos;s DB after swap&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#F59E0B;strokeWidth=1.5;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="391" width="320" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Key Benefits & Rollback Caution -->
+        <mxCell id="benefits-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="525" width="350" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="benefits-hdr" value="&lt;b&gt;Key Benefits &amp;amp; Operational Notes&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="535" width="330" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="benefits-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;• &lt;b&gt;Zero-Downtime Hot Swap:&lt;/b&gt; No uninstall/reinstall&lt;br&gt;• &lt;b&gt;Instant Rollback:&lt;/b&gt; Swap slots back immediately&lt;br&gt;• &lt;b&gt;Pre-Warming:&lt;/b&gt; Eliminates cold start on switch&lt;br&gt;• &lt;b&gt;Caution:&lt;/b&gt; Protect Staging after Prod swap so&lt;br&gt;&amp;nbsp;&amp;nbsp;previous Prod code isn&apos;t overwritten prematurely&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1438" y="570" width="324" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- Lab Exercise Walkthrough -->
+        <mxCell id="lab-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="720" width="350" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lab-hdr" value="&lt;b&gt;Module Lab Walkthrough (Cloud Shell + Portal)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="730" width="330" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="lab-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;&lt;b&gt;1.&lt;/b&gt; Open &lt;b&gt;Cloud Shell&lt;/b&gt;, clone sample web app repo&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Create Resource Group, &lt;b&gt;P0v3&lt;/b&gt; Plan &amp;amp; Web App&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Verify Production site at default URL&lt;br&gt;&lt;b&gt;4.&lt;/b&gt; Create &lt;b&gt;staging&lt;/b&gt; slot (&lt;i&gt;-staging&lt;/i&gt; URL suffix)&lt;br&gt;&lt;b&gt;5.&lt;/b&gt; Edit HTML header &amp;amp; deploy to &lt;b&gt;staging&lt;/b&gt; slot&lt;br&gt;&lt;b&gt;6.&lt;/b&gt; In &lt;b&gt;Azure Portal&lt;/b&gt;, swap &lt;b&gt;staging ↔ production&lt;/b&gt;&lt;br&gt;&lt;b&gt;7.&lt;/b&gt; Refresh both URLs to verify content swapped&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1438" y="766" width="324" height="156" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CONNECTORS & ARROWS ==================== -->
+
+        <!-- Users -> Traffic Router -->
+        <mxCell id="edge-users-traffic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=2.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="users-box" target="traffic-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Traffic Router -> Staging / Production -->
+        <mxCell id="edge-traffic-slots" value="&lt;b&gt;HTTPS Traffic (100% Prod or A/B Split)&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;endArrow=classic;endFill=1;fontSize=10;fontColor=#B45309;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="traffic-box" target="slot-stage">
+          <mxGeometry x="-0.15" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="318" y="368" />
+              <mxPoint x="318" y="264" />
+              <mxPoint x="1064" y="264" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Traffic Router -> Production (branch) -->
+        <mxCell id="edge-traffic-prod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="traffic-box" target="slot-prod">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="318" y="368" />
+              <mxPoint x="318" y="264" />
+              <mxPoint x="1260" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI/CD -> Dev Slot -->
+        <mxCell id="edge-cicd-dev" value="&lt;b&gt;ADO Pipeline Deploy&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=2;endArrow=classic;endFill=1;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cicd-box" target="slot-dev">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="318" y="642" />
+              <mxPoint x="318" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Bidirectional Hot Swap Arrows between Slots -->
+        <mxCell id="edge-dev-test" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0284C7;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-dev" target="slot-test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-test-qa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-test" target="slot-qa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-qa-stage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-qa" target="slot-stage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-stage-prod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=3;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-stage" target="slot-prod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Slot -> Sticky Database Connections -->
+        <mxCell id="edge-dev-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-dev" target="db-dev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-test-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0284C7;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-test" target="db-test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-qa-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-qa" target="db-qa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-stage-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-stage" target="db-stage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-prod-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="slot-prod" target="db-prod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

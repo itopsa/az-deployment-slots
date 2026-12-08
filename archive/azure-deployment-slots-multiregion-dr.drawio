@@ -1,0 +1,317 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:56:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="azure-slots-multiregion-dr" name="Multi-Region DR &amp; Auto-Scaling">
+    <mxGraphModel dx="1820" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Background Canvas -->
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1800" height="1060" as="geometry" />
+        </mxCell>
+
+        <!-- Title Banner -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:21px;color:#FFFFFF;&quot;&gt;Azure App Service — Multi-Region, Disaster Recovery (DR) &amp;amp; Auto-Scaling Architecture&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#DCEEFF;&quot;&gt;Global Routing &amp;amp; Failover (Azure Front Door), Zone-Redundant App Service Plans, Autoscale, Deployment Slots &amp;amp; Geo-Replicated Data Tier&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#005A9E;strokeColor=#004578;strokeWidth=2;align=left;spacingLeft=24;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="20" width="1750" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TOP GLOBAL LAYER ==================== -->
+
+        <!-- Global End Users -->
+        <mxCell id="global-users" value="&lt;b style=&quot;font-size:14px;color:#0F172A;&quot;&gt;Global End Users&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Web &amp;amp; Mobile Clients&lt;br&gt;HTTPS via Custom Domain&lt;br&gt;&lt;i&gt;https://app.contoso.com&lt;/i&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="115" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Azure Front Door (Global Load Balancer + WAF) -->
+        <mxCell id="front-door" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0078D4;strokeWidth=2.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="335" y="115" width="760" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="front-door-hdr" value="&lt;b&gt;Azure Front Door (Standard / Premium + WAF)&lt;/b&gt; — Global Entry Point &amp;amp; Automated DR Failover" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="347" y="125" width="736" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="front-door-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;• &lt;b&gt;Global Anycast + WAF:&lt;/b&gt; DDoS protection, SSL/TLS offload, caching &amp;amp; OWASP rules&lt;br&gt;• &lt;b&gt;Health Probes:&lt;/b&gt; Monitors &lt;i&gt;/health&lt;/i&gt; in both regions; auto-removes unhealthy region (&lt;b&gt;RTO &amp;lt; 1 min&lt;/b&gt;)&lt;br&gt;• &lt;b&gt;Routing Mode:&lt;/b&gt; &lt;b style=&quot;color:#059669;&quot;&gt;Active-Active&lt;/b&gt; (lowest latency) or &lt;b style=&quot;color:#D97706;&quot;&gt;Active-Passive&lt;/b&gt; (Priority 1 Primary → Priority 2 DR)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="352" y="160" width="726" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- CI/CD Ring Deployment Pipeline -->
+        <mxCell id="cicd-ring" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="115" width="630" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-ring-hdr" value="&lt;b&gt;Azure DevOps (ADO) Ring Deployment Pipelines + IaC&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6D28D9;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1157" y="125" width="606" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-ring-body" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;color:#1E293B;&quot;&gt;• &lt;b&gt;Ring 1 (Primary):&lt;/b&gt; Deploy to Primary &lt;i&gt;staging&lt;/i&gt; → Warm-up &amp;amp; smoke test → Swap &lt;i&gt;staging ↔ prod&lt;/i&gt;&lt;br&gt;• &lt;b&gt;Ring 2 (Secondary):&lt;/b&gt; Validate telemetry → Deploy to Secondary &lt;i&gt;staging&lt;/i&gt; → Swap &lt;i&gt;staging ↔ prod&lt;/i&gt;&lt;br&gt;• &lt;b&gt;Non-Prod Isolation:&lt;/b&gt; Dev / Test / QA run on a separate Non-Prod App Service Plan&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1162" y="160" width="596" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PRIMARY REGION (EAST US 2) ==================== -->
+
+        <mxCell id="region-primary" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#059669;strokeWidth=2.5;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="25" y="295" width="845" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="region-primary-hdr" value="&lt;b&gt;Primary Azure Region (e.g., East US 2) — ACTIVE&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=none;fontColor=#FFFFFF;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="307" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="region-primary-az" value="&lt;b&gt;Zone Redundant: AZ 1 | AZ 2 | AZ 3&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="615" y="307" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Primary App Service Plan -->
+        <mxCell id="asp-primary" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="815" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="asp-primary-hdr" value="&lt;b&gt;App Service Plan (Premium v3 — P1v3 / P2v3)&lt;/b&gt;  |  Up to 20 Slots  |  3+ Instances Across 3 Availability Zones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="52" y="362" width="791" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Autoscale Bar -->
+        <mxCell id="autoscale-primary" value="&lt;b style=&quot;color:#0369A1;&quot;&gt;Auto-Scaling Engine (Scale Out / Scale In):&lt;/b&gt; &lt;span style=&quot;color:#1E293B;&quot;&gt;Min 3 → Max 10 instances | Rules: CPU &amp;gt; 70% (add +2), HTTP Queue &amp;gt; 100, or Scheduled Peak&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="52" y="400" width="791" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Production Slot -->
+        <mxCell id="pri-slot-prod" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="450" width="350" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-slot-prod-hdr" value="&lt;b&gt;Production Slot (Live)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="72" y="460" width="326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-slot-prod-body" value="&lt;div style=&quot;font-size:11px;line-height:1.45;color:#064E3B;text-align:left;&quot;&gt;&lt;b&gt;Code Version:&lt;/b&gt; v22 (Active)&lt;br&gt;&lt;b&gt;Origin URL:&lt;/b&gt; &lt;i&gt;app-eus2.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 100% of Primary Region traffic&lt;br&gt;&lt;b&gt;Health Probe:&lt;/b&gt; &lt;i&gt;/health&lt;/i&gt; (HTTP 200 OK)&lt;br&gt;&lt;b&gt;Sticky Setting:&lt;/b&gt; SQL Failover Group RW Endpoint&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="74" y="496" width="322" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-az-1" value="&lt;b&gt;AZ 1&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="76" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-az-2" value="&lt;b&gt;AZ 2&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="187" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-az-3" value="&lt;b&gt;AZ 3&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="298" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Staging Slot -->
+        <mxCell id="pri-slot-stage" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="485" y="450" width="350" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-slot-stage-hdr" value="&lt;b&gt;Staging Slot (Pre-Prod / Rollback)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="497" y="460" width="326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-slot-stage-body" value="&lt;div style=&quot;font-size:11px;line-height:1.45;color:#78350F;text-align:left;&quot;&gt;&lt;b&gt;Code Version:&lt;/b&gt; v23 (Candidate) / v21 (Rollback)&lt;br&gt;&lt;b&gt;URL:&lt;/b&gt; &lt;i&gt;app-eus2-staging.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 0% default (or A/B canary split)&lt;br&gt;&lt;b&gt;Warm-up:&lt;/b&gt; Custom warm-up + Swap with Preview&lt;br&gt;&lt;b&gt;Sticky Setting:&lt;/b&gt; Isolated Staging DB&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="499" y="496" width="322" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-stage-note" value="&lt;b&gt;Shared Plan Compute&lt;/b&gt; — Keep heavy load tests on Non-Prod Plan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#92400E;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="624" width="320" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Data Tier -->
+        <mxCell id="pri-data-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="710" width="815" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-data-lbl" value="&lt;b&gt;Primary Region Data &amp;amp; Backup Tier&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="714" width="260" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pri-storage" value="&lt;b&gt;App Backups&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GZRS Storage&lt;br&gt;(Automated)&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#F1F5F9;strokeColor=#475569;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="744" width="165" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-stage-db" value="&lt;b&gt;Staging DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Isolated (Sticky&lt;br&gt;Conn String)&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="300" y="744" width="175" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="pri-prod-db" value="&lt;b&gt;Primary Prod DB (R/W)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Azure SQL Failover Group&lt;br&gt;or Cosmos DB (Multi-Region)&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="744" width="265" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== SECONDARY REGION (CENTRAL US) ==================== -->
+
+        <mxCell id="region-secondary" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2.5;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="930" y="295" width="845" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="region-secondary-hdr" value="&lt;b&gt;Secondary Azure Region (e.g., Central US) — ACTIVE / DR FAILOVER&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA580C;strokeColor=none;fontColor=#FFFFFF;fontSize=13;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="945" y="307" width="495" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="region-secondary-az" value="&lt;b&gt;Zone Redundant: AZ 1 | AZ 2 | AZ 3&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;fontColor=#9A3412;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="307" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary App Service Plan -->
+        <mxCell id="asp-secondary" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="350" width="815" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="asp-secondary-hdr" value="&lt;b&gt;App Service Plan (Premium v3 — P1v3 / P2v3)&lt;/b&gt;  |  Mirrored Config  |  3+ Instances Across 3 Availability Zones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=none;fontColor=#FFFFFF;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="957" y="362" width="791" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Autoscale Bar -->
+        <mxCell id="autoscale-secondary" value="&lt;b style=&quot;color:#0369A1;&quot;&gt;Auto-Scaling Engine (DR Surge Ready):&lt;/b&gt; &lt;span style=&quot;color:#1E293B;&quot;&gt;Min 3 → Max 10 instances | Rapidly scales out to absorb 100% global load on Primary outage&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="957" y="400" width="791" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Production Slot -->
+        <mxCell id="sec-slot-prod" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="965" y="450" width="350" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-slot-prod-hdr" value="&lt;b&gt;Production Slot (Active / Hot Standby)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="977" y="460" width="326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-slot-prod-body" value="&lt;div style=&quot;font-size:11px;line-height:1.45;color:#064E3B;text-align:left;&quot;&gt;&lt;b&gt;Code Version:&lt;/b&gt; v22 (Synced via Ring 2)&lt;br&gt;&lt;b&gt;Origin URL:&lt;/b&gt; &lt;i&gt;app-cus.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; Active-Active or 100% on Failover&lt;br&gt;&lt;b&gt;Health Probe:&lt;/b&gt; &lt;i&gt;/health&lt;/i&gt; (HTTP 200 OK)&lt;br&gt;&lt;b&gt;Sticky Setting:&lt;/b&gt; SQL Failover Group Listener&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="979" y="496" width="322" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-az-1" value="&lt;b&gt;AZ 1&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="981" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-az-2" value="&lt;b&gt;AZ 2&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1092" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-az-3" value="&lt;b&gt;AZ 3&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#065F46;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1203" y="624" width="96" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Staging Slot -->
+        <mxCell id="sec-slot-stage" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="450" width="350" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-slot-stage-hdr" value="&lt;b&gt;Staging Slot (Pre-Prod / Rollback)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=none;fontColor=#FFFFFF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1402" y="460" width="326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-slot-stage-body" value="&lt;div style=&quot;font-size:11px;line-height:1.45;color:#78350F;text-align:left;&quot;&gt;&lt;b&gt;Code Version:&lt;/b&gt; v23 (Ring 2) / v21 (Rollback)&lt;br&gt;&lt;b&gt;URL:&lt;/b&gt; &lt;i&gt;app-cus-staging.azurewebsites.net&lt;/i&gt;&lt;br&gt;&lt;b&gt;Traffic:&lt;/b&gt; 0% default&lt;br&gt;&lt;b&gt;Warm-up:&lt;/b&gt; Custom warm-up before Prod swap&lt;br&gt;&lt;b&gt;Sticky Setting:&lt;/b&gt; Isolated Staging DB&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1404" y="496" width="322" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-stage-note" value="&lt;b&gt;Independent Regional Rollback&lt;/b&gt; — Swap back in seconds" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#92400E;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1405" y="624" width="320" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Data Tier -->
+        <mxCell id="sec-data-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="945" y="710" width="815" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-data-lbl" value="&lt;b&gt;Secondary Region Data &amp;amp; DR Replica Tier&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="950" y="714" width="280" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec-prod-db" value="&lt;b&gt;Secondary Prod DB (Replica)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Auto-Promotes to R/W on DR&lt;br&gt;(RPO &amp;lt; 5 sec)&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="970" y="744" width="265" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-stage-db" value="&lt;b&gt;Staging DB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;Isolated (Sticky&lt;br&gt;Conn String)&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1315" y="744" width="175" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="sec-storage" value="&lt;b&gt;Backup Replica&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;GZRS Paired&lt;br&gt;Region Copy&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#F1F5F9;strokeColor=#475569;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="744" width="165" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BOTTOM RESILIENCE & DR SUMMARY ==================== -->
+
+        <mxCell id="sum-1" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#1E293B;&quot;&gt;&lt;b style=&quot;color:#0369A1;font-size:12px;&quot;&gt;1. Auto-Scaling &amp;amp; Isolation&lt;/b&gt;&lt;br&gt;• Scale Out/In per region via CPU, memory, or HTTP queue metrics&lt;br&gt;• Separate Non-Prod Plan for Dev/Test/QA so load tests never starve Prod&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;align=left;spacing=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="880" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sum-2" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#1E293B;&quot;&gt;&lt;b style=&quot;color:#059669;font-size:12px;&quot;&gt;2. High Availability (In-Region)&lt;/b&gt;&lt;br&gt;• Premium v3 Zone Redundancy spreads instances across AZ 1, 2 &amp;amp; 3&lt;br&gt;• Deployment Slots provide zero-downtime hot swaps &amp;amp; instant code rollback&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;align=left;spacing=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="468" y="880" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sum-3" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#1E293B;&quot;&gt;&lt;b style=&quot;color:#EA580C;font-size:12px;&quot;&gt;3. Multi-Region Failover (DR)&lt;/b&gt;&lt;br&gt;• Front Door health probes detect regional outages &amp;amp; shift 100% traffic&lt;br&gt;• SQL Failover Group promotes Secondary DB automatically without connection string changes&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=1.5;align=left;spacing=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="912" y="880" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sum-4" value="&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.4;color:#1E293B;&quot;&gt;&lt;b style=&quot;color:#6D28D9;font-size:12px;&quot;&gt;4. Safe Multi-Region Releases&lt;/b&gt;&lt;br&gt;• Ring-based CI/CD deploys &amp;amp; swaps Primary first, verifies metrics, then Secondary&lt;br&gt;• Infrastructure as Code (Bicep/Terraform) keeps both regions identical&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;align=left;spacing=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="880" width="420" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CONNECTORS & ARROWS ==================== -->
+
+        <!-- Users -> Front Door -->
+        <mxCell id="e-users-fd" value="&lt;b&gt;HTTPS&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0078D4;strokeWidth=2.5;endArrow=classic;endFill=1;fontSize=10;fontColor=#005A9E;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="global-users" target="front-door">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Front Door -> Primary Prod Slot -->
+        <mxCell id="e-fd-pri" value="&lt;b&gt;Primary Traffic (Active)&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2.5;endArrow=classic;endFill=1;fontSize=10;fontColor=#065F46;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="front-door" target="pri-slot-prod">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="262" />
+              <mxPoint x="235" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Front Door -> Secondary Prod Slot -->
+        <mxCell id="e-fd-sec" value="&lt;b&gt;Active-Active / DR Failover Traffic&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2.5;dashed=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#9A3412;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="front-door" target="sec-slot-prod">
+          <mxGeometry x="0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="262" />
+              <mxPoint x="1140" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI/CD -> Primary Staging Slot (Ring 1) -->
+        <mxCell id="e-cicd-pri" value="&lt;b&gt;ADO Ring 1 Deploy&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6D28D9;strokeWidth=2;dashed=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="cicd-ring" target="pri-slot-stage">
+          <mxGeometry x="0.25" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="278" />
+              <mxPoint x="660" y="278" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI/CD -> Secondary Staging Slot (Ring 2) -->
+        <mxCell id="e-cicd-sec" value="&lt;b&gt;ADO Ring 2 Deploy&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6D28D9;strokeWidth=2;dashed=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="cicd-ring" target="sec-slot-stage">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1565" y="265" />
+              <mxPoint x="1565" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Primary Hot Swap (Prod <-> Staging) -->
+        <mxCell id="e-pri-swap" value="&lt;b&gt;Hot&lt;br&gt;Swap&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=3;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pri-slot-prod" target="pri-slot-stage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Secondary Hot Swap (Prod <-> Staging) -->
+        <mxCell id="e-sec-swap" value="&lt;b&gt;Hot&lt;br&gt;Swap&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=3;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sec-slot-prod" target="sec-slot-stage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Slot -> DB Connections -->
+        <mxCell id="e-pri-prod-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="pri-slot-prod" target="pri-prod-db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="235" y="698" />
+              <mxPoint x="698" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-pri-stage-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="pri-slot-stage" target="pri-stage-db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="684" />
+              <mxPoint x="388" y="684" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Secondary Slot -> DB Connections -->
+        <mxCell id="e-sec-prod-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="sec-slot-prod" target="sec-prod-db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1102" y="698" />
+              <mxPoint x="1102" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-sec-stage-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;dashed=1;endArrow=classic;endFill=1;" edge="1" parent="1" source="sec-slot-stage" target="sec-stage-db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1565" y="684" />
+              <mxPoint x="1402" y="684" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Cross-Region Geo-Replication (Primary DB <-> Secondary DB) -->
+        <mxCell id="e-geo-rep" value="&lt;b&gt;Geo-Replication&lt;br&gt;&amp;amp; Failover&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=3;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="pri-prod-db" target="sec-prod-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
