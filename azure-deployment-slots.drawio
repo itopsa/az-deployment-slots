@@ -29,10 +29,10 @@
         <mxCell id="cicd-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A70A8;strokeWidth=1.2;dashed=1;dashPattern=5 3;" vertex="1" parent="1">
           <mxGeometry x="28" y="510" width="155" height="445" as="geometry" />
         </mxCell>
-        <mxCell id="cicd-icon" value="&lt;b&gt;Azure DevOps (ADO)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;ADO Pipelines &amp;amp; Repos&lt;br&gt;Auto-Swap / Warm-up&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/devops/Azure_DevOps.svg;fontSize=11;fontColor=#1E293B;" vertex="1" parent="1">
+        <mxCell id="cicd-icon" value="&lt;b&gt;Azure DevOps (ADO)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;ADO Pipelines &amp;amp; Repos&lt;br&gt;Auto-Swap / Warm-up&lt;br&gt;IaC (Bicep / TF)&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/devops/Azure_DevOps.svg;fontSize=11;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="76" y="565" width="58" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="dev-users-icon" value="&lt;b&gt;Cloud Shell / Portal&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Bash / PowerShell&lt;br&gt;Manual Prod Swap&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/identity/Users.svg;fontSize=11;fontColor=#1E293B;" vertex="1" parent="1">
+        <mxCell id="dev-users-icon" value="&lt;b&gt;DevOps Team&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Cloud Shell / Portal&lt;br&gt;Manual Prod Swap&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/identity/Users.svg;fontSize=11;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="78" y="790" width="54" height="58" as="geometry" />
         </mxCell>
 
@@ -75,23 +75,34 @@
           <mxGeometry x="424" y="226" width="56" height="56" as="geometry" />
         </mxCell>
 
-        <!-- App Service Plan Tiers Card -->
-        <mxCell id="tiers-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A70A8;strokeWidth=1.1;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
-          <mxGeometry x="335" y="485" width="235" height="430" as="geometry" />
+        <!-- Azure Monitor & Autoscale + Key Vault -->
+        <mxCell id="mon-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A70A8;strokeWidth=1.1;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="335" y="455" width="235" height="140" as="geometry" />
         </mxCell>
-        <mxCell id="tiers-icon" value="&lt;b&gt;App Service Plan Tiers&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;(&quot;The Tray&quot; — Regional)&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/app_services/App_Service_Plans.svg;fontSize=10;fontColor=#0369A1;" vertex="1" parent="1">
-          <mxGeometry x="428" y="510" width="48" height="48" as="geometry" />
+        <mxCell id="mon-icon" value="&lt;b&gt;Azure Monitor&lt;br&gt;&amp;amp; Autoscale&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Scale Out/In: 3 → 10 inst.&lt;br&gt;CPU &amp;gt; 70% / HTTP Queue&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/management_governance/Monitor.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="383" y="468" width="44" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="tiers-text" value="&lt;div style=&quot;text-align:left;font-size:10px;line-height:1.55;color:#1E293B;&quot;&gt;&lt;b&gt;Deployment Slot Limits:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Free / Basic:&lt;/b&gt; 0 slots&lt;br&gt;• &lt;b&gt;Standard:&lt;/b&gt; Up to 5 slots&lt;br&gt;• &lt;b&gt;Premium (P0v3) / Isolated:&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Up to 20 slots&lt;br&gt;&lt;br&gt;&lt;b&gt;Scaling Capabilities:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Scale Up/Down:&lt;/b&gt; Tier &amp;amp; features&lt;br&gt;• &lt;b&gt;Scale Out/In:&lt;/b&gt; App instances&lt;br&gt;&lt;br&gt;&lt;b&gt;Shared Compute:&lt;/b&gt;&lt;br&gt;• Multiple apps share plan&lt;br&gt;&amp;nbsp;&amp;nbsp;(Front-End, Mid-Tier, Back-End)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="354" y="605" width="200" height="290" as="geometry" />
+        <mxCell id="kv-icon" value="&lt;b&gt;Key Vault&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Certs &amp;amp; Secrets&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/security/Key_Vaults.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="493" y="468" width="44" height="44" as="geometry" />
         </mxCell>
 
-        <!-- ==================== CENTER: APP SERVICE PLAN & 5 DEPLOYMENT SLOTS ==================== -->
+        <!-- App Service Plan Tiers Card -->
+        <mxCell id="tiers-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A70A8;strokeWidth=1.1;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="335" y="615" width="235" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="tiers-icon" value="&lt;b&gt;App Service Plan Tiers&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;(&quot;The Tray&quot; — Regional)&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/app_services/App_Service_Plans.svg;fontSize=10;fontColor=#0369A1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="626" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tiers-text" value="&lt;div style=&quot;text-align:left;font-size:10px;line-height:1.55;color:#1E293B;&quot;&gt;&lt;b&gt;Deployment Slot Limits:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Free / Basic:&lt;/b&gt; 0 slots&lt;br&gt;• &lt;b&gt;Standard:&lt;/b&gt; Up to 5 slots&lt;br&gt;• &lt;b&gt;Premium (P0v3) / Isolated:&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Up to 20 slots&lt;br&gt;&lt;br&gt;&lt;b&gt;Scaling Capabilities:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Scale Up/Down:&lt;/b&gt; Tier &amp;amp; features&lt;br&gt;• &lt;b&gt;Scale Out/In:&lt;/b&gt; App instances&lt;br&gt;&lt;br&gt;&lt;b&gt;Shared Compute:&lt;/b&gt;&lt;br&gt;• Multiple apps share plan&lt;br&gt;&amp;nbsp;&amp;nbsp;(Front-End, Mid-Tier, Back-End)&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="354" y="700" width="200" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CENTER: SPOKE VNET, APP SERVICE PLAN & 5 DEPLOYMENT SLOTS ==================== -->
 
         <mxCell id="asp-outer" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#EAB308;strokeWidth=1.3;dashed=1;dashPattern=6 3;" vertex="1" parent="1">
           <mxGeometry x="665" y="140" width="895" height="790" as="geometry" />
         </mxCell>
-        <mxCell id="asp-vnet-icon" value="&lt;b&gt;App Service Plan (Shared Compute)&lt;/b&gt;" style="shape=image;html=1;verticalLabelPosition=middle;labelPosition=right;align=left;spacingLeft=6;labelBackgroundColor=#FFFFFF;verticalAlign=middle;aspect=fixed;imageAspect=0;image=img/lib/azure2/networking/Virtual_Networks.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+        <mxCell id="asp-vnet-icon" value="&lt;b&gt;Spoke VNet&lt;/b&gt;" style="shape=image;html=1;verticalLabelPosition=middle;labelPosition=right;align=left;spacingLeft=6;labelBackgroundColor=#FFFFFF;verticalAlign=middle;aspect=fixed;imageAspect=0;image=img/lib/azure2/networking/Virtual_Networks.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="685" y="126" width="44" height="26" as="geometry" />
         </mxCell>
 
@@ -102,7 +113,7 @@
         <mxCell id="slots-nsg" value="" style="shape=image;html=1;aspect=fixed;imageAspect=0;image=img/lib/azure2/networking/Network_Security_Groups.svg;" vertex="1" parent="1">
           <mxGeometry x="1100" y="160" width="26" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="slots-hdr" value="Azure App Service — 5-Stage Deployment Slots (Hot Swap = URL / VIP)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#0369A1;" vertex="1" parent="1">
+        <mxCell id="slots-hdr" value="App Service Plan (Premium v3) — 5-Stage Deployment Slots (Hot Swap = VIP)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#0369A1;" vertex="1" parent="1">
           <mxGeometry x="702" y="182" width="380" height="20" as="geometry" />
         </mxCell>
 
@@ -170,7 +181,7 @@
         <mxCell id="db-nsg" value="" style="shape=image;html=1;aspect=fixed;imageAspect=0;image=img/lib/azure2/networking/Network_Security_Groups.svg;" vertex="1" parent="1">
           <mxGeometry x="1520" y="160" width="26" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="db-hdr" value="Environment Databases (Sticky Conn Strings)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="db-hdr" value="Data Subnet (Private Endpoints) — Sticky Conn Strings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry x="1202" y="182" width="290" height="20" as="geometry" />
         </mxCell>
         <mxCell id="db-prod" value="&lt;b&gt;Production DB&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Sticky: Prod Slot&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/databases/SQL_Database.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
@@ -179,7 +190,7 @@
         <mxCell id="db-nonprod" value="&lt;b&gt;Non-Prod DBs&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Dev / Test / QA / Stage&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/databases/SQL_Database.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="1405" y="228" width="46" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="db-storage" value="&lt;b&gt;Storage Account&lt;/b&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/storage/Storage_Accounts.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+        <mxCell id="db-storage" value="&lt;b&gt;App Backups&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:9px;&quot;&gt;Storage Account&lt;/font&gt;" style="shape=image;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#FFFFFF;verticalAlign=top;aspect=fixed;imageAspect=0;image=img/lib/azure2/storage/Storage_Accounts.svg;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
           <mxGeometry x="1335" y="365" width="52" height="42" as="geometry" />
         </mxCell>
 
@@ -202,7 +213,7 @@
         </mxCell>
 
         <!-- Cloud Shell / Portal -> CI/CD -->
-        <mxCell id="e-dev-cicd" value="Push / CLI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=9;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dev-users-icon" target="cicd-icon">
+        <mxCell id="e-dev-cicd" value="Git Push / CLI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.2;endArrow=open;endFill=0;fontSize=9;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dev-users-icon" target="cicd-icon">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
@@ -224,6 +235,11 @@
               <mxPoint x="615" y="400" />
             </Array>
           </mxGeometry>
+        </mxCell>
+
+        <!-- Azure Monitor -> App Service Plan (Autoscale) -->
+        <mxCell id="e-mon-asp" value="Autoscale Rules" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.1;dashed=1;endArrow=open;endFill=0;fontSize=9;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4795;entryDx=0;entryDy=0;" edge="1" parent="1" source="mon-box" target="slots-col">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
         <!-- CI/CD -> Dev Slot -->
@@ -253,7 +269,7 @@
         </mxCell>
 
         <!-- Slots -> Databases (TCP 1433) -->
-        <mxCell id="e-slots-db" value="TCP 1433&lt;br&gt;(Sticky)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.3;endArrow=open;endFill=0;fontSize=9;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="slots-col" target="db-panel">
+        <mxCell id="e-slots-db" value="TCP 1433&lt;br&gt;(Private/Sticky)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.3;endArrow=open;endFill=0;fontSize=9;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="slots-col" target="db-panel">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1152" y="322" />
